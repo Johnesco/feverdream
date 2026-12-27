@@ -331,6 +331,9 @@ The stone basin is scenery in the Source.
 Instead of taking the stone basin:
 	say "It is part of the floor. It has always been part of the floor."
 
+Instead of searching the stone basin:
+	say "The glow gathers where you look, the way a face turns toward its name. It is warm. It has been waiting. Your hand is already half raised. Looking is not enough. It wants to be touched."
+
 Instead of touching the stone basin:
 	play the sound of basin-touch;
 	end the story saying "You reach in. It reaches back."
