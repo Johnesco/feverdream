@@ -9,6 +9,10 @@
 
 > e
 
+# You hook two fingers under the handle and pull. A square of tile lifts on a
+#   hidden hinge and swings back against the wall. Cold air rises from below.
+> pull handle
+
 ## Stairwell
 
 > down

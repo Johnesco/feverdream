@@ -26,7 +26,9 @@ A pair of wire-rimmed spectacles sits beside the form.
 Corridor
 A long hallway tiled in white, though several tiles have cracked and not been replaced. The gaps show raw concrete beneath. The Receiving Room lies west. East, a treatment room door stands ajar.
 
-Between the cracked tiles, a seam runs the width of the floor -- too straight to be structural damage. It outlines a trapdoor. A recessed handle sits flush with the tile.
+Between the cracked tiles, a seam runs the width of the floor -- too straight to be structural damage. It outlines a trapdoor. A recessed handle sits flush with the tile, waiting to be pulled.
+
+>You hook two fingers under the handle and pull. A square of tile lifts on a hidden hinge and swings back against the wall. Cold air rises from below. Concrete steps lead down.
 
 >
 Stairwell

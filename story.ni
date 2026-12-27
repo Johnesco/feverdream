@@ -84,28 +84,41 @@ Understand "glasses" and "lenses" and "spectacle" as the spectacles.
 
 Chapter 2 - The Corridor
 
-The Corridor is a room. The Corridor is in the Ward. It is east of the Receiving Room. "A long hallway tiled in white, though several tiles have cracked and not been replaced. The gaps show raw concrete beneath. The Receiving Room lies west. East, a treatment room door stands ajar.[if the player is wearing the spectacles][paragraph break]Between the cracked tiles, a seam runs the width of the floor -- too straight to be structural damage. It outlines a trapdoor. A recessed handle sits flush with the tile.[end if][if fungus-consumed is true][paragraph break]The tiles pulse faintly, expanding and contracting like something breathing. The cracks between them are veins. The hallway is a throat and you are inside it.[end if]"
+The Corridor is a room. The Corridor is in the Ward. It is east of the Receiving Room. "A long hallway tiled in white, though several tiles have cracked and not been replaced. The gaps show raw concrete beneath. The Receiving Room lies west. East, a treatment room door stands ajar.[if the hidden trapdoor is open][paragraph break]A trapdoor stands open in the floor, propped back against the wall. Concrete steps lead down.[otherwise if the player is wearing the spectacles][paragraph break]Between the cracked tiles, a seam runs the width of the floor -- too straight to be structural damage. It outlines a trapdoor. A recessed handle sits flush with the tile, waiting to be pulled.[end if][if fungus-consumed is true][paragraph break]The tiles pulse faintly, expanding and contracting like something breathing. The cracks between them are veins. The hallway is a throat and you are inside it.[end if]"
 
 The white tiles are scenery in the Corridor.
 
-The hidden trapdoor is a door. The hidden trapdoor is perception-hidden. The hidden trapdoor is below the Corridor and above the Stairwell. The hidden trapdoor is open. The hidden trapdoor is not openable. The hidden trapdoor is scenery.
+The hidden trapdoor is a door. The hidden trapdoor is perception-hidden. The hidden trapdoor is below the Corridor and above the Stairwell. The hidden trapdoor is closed. The hidden trapdoor is openable. The hidden trapdoor is scenery. The printed name of the hidden trapdoor is "trapdoor".
 
-Instead of opening the hidden trapdoor:
+Instead of opening the hidden trapdoor when the hidden trapdoor is open:
 	say "It is already open -- propped against the wall where the hinge holds it."
 
+Instead of opening the hidden trapdoor when the hidden trapdoor is closed:
+	now the hidden trapdoor is open;
+	now the hidden trapdoor is not perception-hidden;
+	say "You hook two fingers under the handle and pull. A square of tile lifts on a hidden hinge and swings back against the wall. Cold air rises from below. Concrete steps lead down."
+
+Instead of pulling the hidden trapdoor:
+	try opening the hidden trapdoor.
+
+Understand "lift [something]" and "raise [something]" as pulling.
+
 Instead of closing the hidden trapdoor:
-	say "You would rather not seal yourself away from the only way back up."
+	if the hidden trapdoor is closed:
+		say "It is not open.";
+	otherwise:
+		say "You would rather not seal yourself away from the only way back up."
 
 Section - Corridor Descriptions
 
 The description of the white tiles is "[if fungus-consumed is true]They breathe. You are certain of this now. Each tile swells slightly on the inhale and settles on the exhale. The grout between them is wet and warm.[otherwise]Standard institutional ceramic. Most are intact. The cracked ones reveal grey concrete underneath -- poured, not mortared.[end if]"
 
-The description of the hidden trapdoor is "A section of floor cut to look like tiles, but the seam gives it away. A recessed handle allows you to pull it up."
+The description of the hidden trapdoor is "[if the hidden trapdoor is open]A heavy trapdoor, propped open against the wall on its hinge. Concrete steps descend into darkness.[otherwise]A section of floor cut to look like tiles, but the seam gives it away. A recessed handle sits flush with the surface. It looks made to be pulled.[end if]"
 
 Section - Corridor Vocabulary
 
 Understand "tiles" and "tile" and "cracks" and "crack" and "floor" as the white tiles.
-Understand "trapdoor" and "trap door" and "seam" and "recessed handle" as the hidden trapdoor.
+Understand "trapdoor" and "trap door" and "seam" and "recessed handle" and "handle" and "hatch" as the hidden trapdoor.
 
 Chapter 3 - The Treatment Room
 
@@ -343,11 +356,13 @@ Rule for deciding the concealed possessions of something:
 	otherwise:
 		no.
 
-Before going down from the Corridor when the player is not wearing the spectacles:
+Before going down from the Corridor when the hidden trapdoor is closed:
+	if the player is wearing the spectacles:
+		say "The trapdoor is shut. Its recessed handle sits flush with the tile, waiting to be pulled." instead;
 	say "The floor is solid tile. There is no way down." instead.
 
-Before going through the hidden trapdoor when the player is not wearing the spectacles:
-	say "You see no such thing." instead.
+Before doing something when the hidden trapdoor is perception-hidden and the player is not wearing the spectacles and (the noun is the hidden trapdoor or the second noun is the hidden trapdoor):
+	say "You can't see any such thing." instead.
 
 Chapter 2 - Fungus Rules
 
