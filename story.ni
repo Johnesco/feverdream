@@ -71,7 +71,7 @@ The description of the fluorescent tubes is "Long glass cylinders behind a yello
 
 The description of the long counter is "Chest-high, laminated in something that might once have been wood-grain. A deep gouge runs its full length, as though someone dragged something heavy across it."
 
-The description of the intake form is "A pre-printed form on brittle paper. Your name is at the top, in handwriting you do not recognise. Below it, in the same hand: [italic type]Patient exhibits reduced perception. Corrective lenses issued[roman type]."
+The description of the intake form is "A pre-printed form on brittle paper. Your name is at the top, in handwriting you do not recognise. Below it, in the same hand: [italic type]Patient exhibits reduced perception. Corrective lenses issued[roman type].[if the player is wearing the spectacles][paragraph break]Beneath it, in print too small for the naked eye: [italic type]Stage 1 of 3. Patient to find the lower level unassisted[roman type].[end if]"
 
 The description of the spectacles is "Wire-rimmed, with thick lenses that distort the light when you tilt them. The prescription label inside the arm reads your name."
 
@@ -129,7 +129,7 @@ The description of the reclining chair is "Padded in cracked leather, tilted fif
 
 The description of the instrument trays is "Stainless steel, arranged in a precise row. Each tray has a label etched into its rim -- EXTRACTION, CALIBRATION, REFINEMENT -- but all are empty."
 
-The description of the faded note is "Typewritten, the ink barely legible:[paragraph break][italic type]Re: access to the lower level. What you cannot see is still there. The corrective lenses are not optional. They are the first step[roman type]."
+The description of the faded note is "Typewritten, the ink barely legible:[paragraph break][italic type]Re: access to the lower level. What you cannot see is still there. The corrective lenses are not optional. They are the first step[roman type].[if the player is wearing the spectacles][paragraph break]Lower on the page, where the ink had seemed to fade to nothing: [italic type]Stage 2 is kept cold. Stage 3 is not kept. It waits below the water[roman type].[end if]"
 
 Section - Treatment Room Vocabulary
 
@@ -236,7 +236,7 @@ The initial appearance of the grey fungus is "A clump of grey fungus sits in a g
 
 Section - Cold Storage Descriptions
 
-The description of the specimen jars is "Dozens of them, sealed with wax. The contents are dark shapes suspended in fluid -- organic, but beyond identification. Each jar has a patient number. None of the numbers match."
+The description of the specimen jars is "Dozens of them, sealed with wax. The contents are dark shapes suspended in fluid -- organic, but beyond identification. Each jar has a patient number. None of the numbers match.[if the player is wearing the spectacles and fungus-consumed is false][paragraph break]Through the lenses the labels resolve further. Under every number, in print too fine to see before, is the same name. Yours.[end if]"
 
 The description of the metal cabinet is "[if the metal cabinet is locked]A floor-standing steel cabinet with a snowflake embossed on its door. A keyhole sits below the handle. Locked.[otherwise if the metal cabinet is open]The cabinet stands open. Inside, a single shelf holds a glass dish.[otherwise]The cabinet is closed but unlocked.[end if]"
 
@@ -283,7 +283,14 @@ The description of the dark water is "[if cistern-drained is true]Gone. A dark s
 
 The description of the iron valve is "[if spray-active is true][one of]An ir0n valv3. It hs a handl you can trn.[or]Ir_n vlve. Th3 handl trns l3ft or r1ght.[or]V@lve. H4ndle. L3ft. R1ght.[at random][otherwise if fungus-consumed is true]A growth of iron, fused to the wall like coral. The handle is a joint that bends left or right.[otherwise]A cast-iron valve with a T-shaped handle. It turns left or right. A plaque beside it should explain which does what.[end if]"
 
-The description of the instructional sign is "[if spray-active is true][one of]The l3tters sw1m. You c4n alm0st r3ad it. LEFT dr--ns? Or was 1t R1GHT?[or]Th3 s1gn s4ys s0meth1ng ab0ut the v4lve. The l3tters w0nt hold st1ll.[or]Y0u sq1nt. Th3 w0rds r3arrange th3mselves wh3n you bl1nk.[at random][otherwise if fungus-consumed is true]The sign is a flap of skin pinned to the wall with a thorn. The words are tattooed into it. They read the same as they always did -- valve directions, maintenance notes -- but the medium has changed.[otherwise]A laminated sign, institutional in tone:[paragraph break][italic type]CISTERN VALVE OPERATION[line break]LEFT: drains cistern to sublevel[line break]RIGHT: emergency flood (DO NOT OPERATE)[roman type].[end if]"
+The description of the instructional sign is "[if spray-active is true][one of]The l3tters sw1m. You c4n alm0st r3ad it. LEFT dr--ns? Or was 1t R1GHT?[or]Th3 s1gn s4ys s0meth1ng ab0ut the v4lve. The l3tters w0nt hold st1ll.[or]Y0u sq1nt. Th3 w0rds r3arrange th3mselves wh3n you bl1nk.[at random][otherwise if fungus-consumed is true]The sign is a flap of skin pinned to the wall with a thorn. The words are tattooed into it. They read the same as they always did -- valve directions, maintenance notes -- but the medium has changed.[otherwise]A laminated sign, institutional in tone:[paragraph break][italic type]CISTERN VALVE OPERATION[line break]LEFT: drains cistern to sublevel[line break]RIGHT: emergency flood (DO NOT OPERATE)[roman type].[end if][sign-fine-print]"
+
+To say sign-fine-print:
+	if the player is wearing the spectacles:
+		if spray-active is true:
+			say "[paragraph break]0nly the f1ne pr1nt al0ng the b0ttom edge h0lds still: LEFT.";
+		otherwise:
+			say "[paragraph break]Along the bottom edge, in type finer than a hair: [italic type]LEFT. Whatever this sign says later, LEFT[roman type]."
 
 The description of the drainage grate is "[if cistern-drained is true]A circular iron grate, now standing open. Below it, a narrow passage descends into darkness.[otherwise]A heavy circular grate set into the floor, submerged under the dark water.[end if]"
 
